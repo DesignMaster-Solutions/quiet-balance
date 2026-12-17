@@ -16,7 +16,7 @@ function openTunnel() {
   tunnel ??= (async () => {
     route('Opening the mixnet, about 10 seconds', 'opening');
     const { setupMixTunnel, mixFetch } = await import('@nymproject/mix-fetch');
-    await within(60_000, setupMixTunnel(), 'No exit answered in 60 seconds. Reload the page to try again.');
+    await within(60_000, setupMixTunnel(), 'no exit answered in 60 seconds');
     route('Mixnet open', 'open');
     // Awaited, so the table never shows a wallet next to an address we did not measure.
     try {
@@ -26,7 +26,7 @@ function openTunnel() {
       route('Mixnet open, exit not confirmed. If the operators do not answer, reload the page for another exit', 'open');
     }
     return mixFetch;
-  })().catch((e) => { tunnel = undefined; route('Mixnet closed', 'failed'); throw new Error(`The mixnet did not open, so nothing was sent. ${e.message ?? e}`); });
+  })().catch((e) => { tunnel = undefined; route('Mixnet closed', 'failed'); throw new Error(`The mixnet did not open, so nothing was sent. Reload the page to try again. Reason: ${e.message ?? e}`); });
   return tunnel;
 }
 
@@ -85,7 +85,7 @@ $('ask').addEventListener('submit', async (e) => {
     const plan = assign(addresses, known);
     const views = new Map(plan.map(({ address, operator }) => [address, row(address, operator)]));
     $('rows').replaceChildren(...addresses.map((a) => views.get(a).item)); $('results').hidden = false;
-    const mixFetch = await openTunnel();
+    const mixFetch = await openTunnel().catch((err) => { $('results').hidden = true; throw err; });
     // Overlapping reads with a random gap: the order and spacing should not draw a line between them.
     await Promise.all(plan.map(async ({ address, operator }, i) => {
       const v = views.get(address);
