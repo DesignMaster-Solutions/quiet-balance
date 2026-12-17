@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { OPERATORS, assign, format, parseAddresses, balances, payment } from '../src/chain.js';
+import { OPERATORS, assign, format, parseAddresses, balances, payment, within } from '../src/chain.js';
 
 const A = ['0x8894E0a0c962CB723c1976a4421c95949bE2D4E3', '0xF977814e90dA44bFA03b6295A0616a897441aceC', '0x28C6c06298d514Db089934071355E5743bf21d60', '0x5a52E96BAcdaBb82fd05763E25335261B270Efcb', '0xcA11bde05977b3631167028862bE2a173976CA11'];
 
@@ -69,4 +69,9 @@ test('a dropped connection is retried once, at the same operator only', async ()
   urls.length = 0;
   await assert.rejects(payment(drops(9), 'https://x', '0x' + '1'.repeat(64)), /canceled/);
   assert.equal(urls.length, 2);
+});
+
+test('opening the tunnel gives up out loud, and a fast answer passes through', async () => {
+  await assert.rejects(within(10, new Promise(() => {}), 'no exit'), /no exit/);
+  assert.equal(await within(1000, Promise.resolve('open'), 'no exit'), 'open');
 });

@@ -1,4 +1,4 @@
-import { OPERATORS, assign, balances, format, parseAddresses, payment } from './chain.js';
+import { OPERATORS, assign, balances, format, parseAddresses, payment, within } from './chain.js';
 import report from '../report.json';
 
 const $ = (id) => document.getElementById(id);
@@ -16,7 +16,7 @@ function openTunnel() {
   tunnel ??= (async () => {
     route('Opening the mixnet, about 10 seconds', 'opening');
     const { setupMixTunnel, mixFetch } = await import('@nymproject/mix-fetch');
-    await setupMixTunnel();
+    await within(60_000, setupMixTunnel(), 'No exit answered in 60 seconds. Reload the page to try again.');
     route('Mixnet open', 'open');
     // Awaited, so the table never shows a wallet next to an address we did not measure.
     try {
@@ -38,7 +38,7 @@ function drawSaw() {
       el('td', { className: a ? 'mono' : '', textContent: a ? short(a) : 'None' }));
   }));
   $('usual').textContent = seen.size > 1
-    ? `An ordinary wallet app would have sent your own IP address and all ${seen.size} wallets to one server.`
+    ? `An ordinary wallet app would have sent your own IP address and these ${seen.size} wallets, together, to one server.`
     : 'An ordinary wallet app sends your own IP address and all of your wallets to one server.';
 }
 

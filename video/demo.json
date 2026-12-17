@@ -1,0 +1,25 @@
+{
+  "brand": "Quiet Balance · Design Master Solutions LLC · BNB Privacy Hackathon, Nym track",
+  "voice": "alan", "lang": "en", "bg": "#14322b", "accent": "#7fb4e0",
+  "out": "demo.mp4",
+  "scenes": [
+    {"title": "Checking a balance tells on you",
+     "lines": ["You get paid in stablecoins.", "You open your balances.", "", "One server now has your", "home IP address and every", "wallet you own, together."],
+     "say": "If you get paid in stablecoins, you check your wallets every day. Each time, one server receives your home I P address and the full list of wallets you own, in the same message. Nobody hacked you. That is just how a balance page works."},
+    {"title": "Each wallet to a different operator",
+     "shots": ["balances.png"],
+     "say": "This is Quiet Balance, live on B N B Chain. I ask for two wallets. The page opens the Nym mixnet and sends each wallet to a different operator. The balances come back, and each one gets a postmark, because it travelled through Nym."},
+    {"title": "What each operator learned",
+     "shots": ["saw.png"],
+     "say": "This table shows what each operator learned. One I P address, which is a Nym exit and not mine. And one wallet. The mixnet alone would not be enough here, because a normal balance call lists all your wallets in one message."},
+    {"title": "Try to make it leak",
+     "shots": ["leak.png"],
+     "say": "Now I attack my own page. It tries to reach all five operators directly, the way a bug would. The browser refuses every request. And if the mixnet does not open, the page sends nothing at all. There is no fallback."},
+    {"title": "Measured, including the cost",
+     "shots": ["latency.png"],
+     "say": "It is slower, and the report says how much. Every flow was measured direct and through the mixnet. The report also watches every socket, and makes one deliberate leak, to prove that the check can fail."},
+    {"title": "What it does not hide",
+     "lines": ["Balances are public on chain.", "One session uses one Nym exit.", "The entry gateway sees that", "you use Nym.", "", "designmaster-solutions.github.io", "/quiet-balance"],
+     "say": "It has limits, and they are written on the page. Balances stay public, and operators who compare logs could match the exit and the time. The code is open source, and it never asks for a key. Try it with your own addresses."}
+  ]
+}

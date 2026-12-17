@@ -14,7 +14,7 @@ export const OPERATORS = [
   { id: 'publicnode', name: 'PublicNode', url: 'https://bsc-rpc.publicnode.com' },
   { id: 'thirdweb', name: 'thirdweb', url: 'https://56.rpc.thirdweb.com' },
   { id: 'blast', name: 'Blast API', url: 'https://bsc-mainnet.public.blastapi.io' },
-  { id: '1rpc', name: '1RPC', url: 'https://1rpc.io/bnb' },
+  { id: 'bloxroute', name: 'bloXroute', url: 'https://bsc.rpc.blxrbdn.com' },
 ];
 
 // Symbols and the 18 decimals were read from the contracts.
@@ -107,4 +107,11 @@ export function format(value) {
   const whole = s.slice(0, -18).replace(/\B(?=(\d{3})+$)/g, ',');
   if (value > 0n && value < 10n ** 14n) return '<0.0001';
   return `${whole}.${s.slice(-18, -14)}`;
+}
+
+// The mixnet client can look for an exit forever. Waiting in silence would look like a broken page.
+export function within(ms, work, message) {
+  let timer;
+  const late = new Promise((_, reject) => { timer = setTimeout(() => reject(new Error(message)), ms); });
+  return Promise.race([work, late]).finally(() => clearTimeout(timer));
 }

@@ -1,1 +1,48 @@
-{"date":"2026-12-16","runs":5,"latency":[]}
+{
+  "date": "2026-12-17",
+  "runs": 5,
+  "latency": [
+    {
+      "flow": "Balances, BNB Chain",
+      "direct": 137,
+      "mixnet": 1853,
+      "mixnetFirst": 7425,
+      "answered": 5
+    },
+    {
+      "flow": "Balances, PublicNode",
+      "direct": 171,
+      "mixnet": 2168,
+      "mixnetFirst": 3441,
+      "answered": 5
+    },
+    {
+      "flow": "Balances, thirdweb",
+      "direct": 259,
+      "mixnet": 1920,
+      "mixnetFirst": 9106,
+      "answered": 5
+    },
+    {
+      "flow": "Balances, Blast API",
+      "direct": null,
+      "mixnet": 2007,
+      "mixnetFirst": 10041,
+      "answered": 5
+    },
+    {
+      "flow": "Balances, bloXroute",
+      "direct": 158,
+      "mixnet": 2871,
+      "mixnetFirst": 9908,
+      "answered": 5
+    },
+    {
+      "flow": "Payment lookup, BNB Chain",
+      "direct": 136,
+      "mixnet": 653,
+      "mixnetFirst": 5987,
+      "answered": 5
+    }
+  ]
+}

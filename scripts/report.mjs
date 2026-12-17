@@ -4,7 +4,7 @@
 import dc from 'node:diagnostics_channel';
 import { writeFileSync } from 'node:fs';
 import { setupMixTunnel, mixFetch } from '@nymproject/mix-fetch';
-import { OPERATORS, balances, payment, rpc } from '../src/chain.js';
+import { OPERATORS, balances, payment, rpc, within } from '../src/chain.js';
 
 const RUNS = 5;
 const WALLET = '0x8894E0a0c962CB723c1976a4421c95949bE2D4E3'; // public exchange wallet
@@ -25,7 +25,7 @@ const bypasses = () => {
 };
 
 const t0 = performance.now();
-await setupMixTunnel();
+await within(60_000, setupMixTunnel(), 'no exit answered in 60 seconds').catch((e) => { console.error(`FAIL: ${e.message}. Run again. REPORT.md is unchanged.`); process.exit(3); });
 let drops = 0;
 const mixCounted = (...a) => mixFetch(...a).catch((e) => { drops++; throw e; });
 const setupMs = Math.round(performance.now() - t0);
@@ -39,10 +39,11 @@ const flows = [
 ];
 const median = (l) => [...l].sort((a, b) => a - b)[Math.floor(l.length / 2)];
 // A call that failed is null: it is counted in the report, never timed.
-const time = async (fn) => { const t = performance.now(); try { await fn(); } catch (e) { console.error('call failed:', e.message); return null; } return performance.now() - t; };
+const time = async (fn, label) => { const t = performance.now(); try { await fn(); } catch (e) { failures.push(`${label}, ${e.message}`); console.error('call failed:', label, e.message); return null; } return performance.now() - t; };
+const failures = [];
 const ok = (l) => l.filter((v) => v !== null);
 const ms = (v) => (v === undefined || v === null ? null : Math.round(v));
-const measure = async (f) => { const out = []; for (const x of flows) { const l = []; for (let i = 0; i < RUNS; i++) l.push(await time(() => x.run(f))); out.push(l); } return out; };
+const measure = async (f) => { const out = []; for (const x of flows) { const l = []; for (let i = 0; i < RUNS; i++) l.push(await time(() => x.run(f), `${x.flow}, ${phase === 'app' ? 'mixnet' : 'direct'}`)); out.push(l); } return out; };
 const ip = async (f) => { const r = await f(ECHO, { signal: AbortSignal.timeout(30_000) }); const s = (await r.text()).trim(); if (!/^[0-9a-f.:]{7,45}$/i.test(s)) throw new Error('echo service did not return an address'); return s; };
 
 phase = 'app';
@@ -113,7 +114,7 @@ Milliseconds, median of ${RUNS} calls in a row per path. The first mixnet call t
 | --- | ---: | ---: | ---: | ---: |
 ${latency.map((l) => `| ${l.flow} | ${l.direct ?? 'failed'} | ${l.mixnet ?? 'failed'} | ${l.mixnetFirst ?? 'failed'} | ${l.answered} of ${RUNS} |`).join('\n')}
 
-Connections the mixnet dropped during the ${flows.length * RUNS} measured calls, each repeated once at the same operator: ${drops}. The repeat is included in the time. Calls that failed twice are left out of the medians and show in the last column.
+Connections the mixnet dropped during the ${flows.length * RUNS} measured calls, each repeated once at the same operator: ${drops}. The repeat is included in the time. Calls that failed are left out of the medians.${failures.length ? ` Failed calls: ${[...new Set(failures)].map((x) => `${x} (${failures.filter((y) => y === x).length})`).join('; ')}.` : ''}
 
 A person who checks each wallet once waits for the first-call time. Reads overlap, so five wallets do not take five times as long.
 `);

@@ -52,9 +52,10 @@ Node 22.17 or later.
 
 - Balances are public. Anyone who already knows an address can read it.
 - Reads in one session leave through the same Nym exit. Operators who compare logs could match the exit address and the time.
-- An operator can forward a read to another provider behind it (1RPC is itself a relay). We can choose who we ask, not who they ask.
+- An operator can forward a read to another provider behind it. We can choose who we ask, not who they ask.
 - The limit is five addresses per session, one per operator.
 - The entry gateway sees your IP address and that you use Nym. It does not see the operators or the wallets.
+- Some operators refuse some Nym exits. In one full run 1RPC answered 0 of 5 reads with HTTP 403, so bloXroute took its place. Some exits also accept a tunnel and then carry nothing: reloading the page picks another.
 - Public RPC endpoints rate-limit. An operator can refuse a read, and the app then shows an error, never a zero.
 - It reads. It does not sign or send.
 
