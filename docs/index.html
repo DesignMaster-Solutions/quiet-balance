@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; font-src 'self'; img-src 'self' data:; worker-src 'self' blob:; connect-src 'self' wss: https://validator.nymtech.net https://api.ipify.org; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Quiet Balance: check BNB Chain wallets over the Nym mixnet</title>
+<meta name="description" content="See the balances of your BNB Chain wallets without telling any server which wallets are yours. Reads go through the Nym mixnet, one wallet per operator.">
+<link rel="canonical" href="https://designmaster-solutions.github.io/quiet-balance/">
+<meta property="og:title" content="Quiet Balance">
+<meta property="og:description" content="Check your BNB Chain wallets without telling any server which wallets are yours.">
+<meta property="og:type" content="website">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <a class="name" href="./"><img src="icon.svg" alt="" width="30" height="30">Quiet Balance</a>
+  <p id="route" class="route" role="status">Mixnet closed</p>
+</header>
+
+<main>
+  <section class="intro">
+    <h1>Check your wallets without saying they are yours</h1>
+    <p>You get paid in stablecoins and open a balance page. The server behind it now has your home IP address next to every wallet you asked about. Here each wallet goes to a different BNB Chain operator, through the Nym mixnet, and none of them gets your IP address.</p>
+  </section>
+
+  <form id="ask" class="ask">
+    <label for="addresses">Your public addresses, up to 5</label>
+    <textarea id="addresses" rows="4" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="0x…, one per line" aria-describedby="ask-note"></textarea>
+    <div class="actions">
+      <button type="submit" id="go">Check balances</button>
+      <button type="button" id="sample" class="link">Try two exchange wallets</button>
+    </div>
+    <p id="ask-note" class="note">Public addresses only. Nothing is saved on this device.</p>
+    <p id="error" class="error" role="alert" hidden></p>
+  </form>
+
+  <section id="results" class="results" aria-label="Balances" hidden><ol id="rows"></ol></section>
+
+  <section class="saw">
+    <h2>What each operator learned</h2>
+    <div class="scroll"><table>
+      <thead><tr><th scope="col">Operator</th><th scope="col">IP address it saw</th><th scope="col">Wallet it was asked about</th></tr></thead>
+      <tbody id="saw"></tbody>
+    </table></div>
+    <p id="usual" class="note"></p>
+  </section>
+
+  <section class="proof">
+    <h2>Try to make it leak</h2>
+    <p>This button asks an echo service for your IP address on both paths, then tries to reach every operator directly, the way a bug would. The page policy has to refuse each attempt.</p>
+    <button type="button" id="prove">Run the leak test</button>
+    <dl id="proof" hidden></dl>
+  </section>
+
+  <section class="report">
+    <h2>Measured routing report</h2>
+    <p id="report-note"></p>
+    <div class="scroll"><table>
+      <thead><tr><th scope="col">Flow on BNB Chain</th><th scope="col">Direct</th><th scope="col">Mixnet</th><th scope="col">Mixnet, first call</th></tr></thead>
+      <tbody id="latency"></tbody>
+    </table></div>
+    <p><a href="https://github.com/DesignMaster-Solutions/quiet-balance/blob/main/REPORT.md">Full report with every outbound flow</a></p>
+  </section>
+
+  <section class="limits">
+    <h2>What this does not hide</h2>
+    <ul>
+      <li>Balances on BNB Chain are public. Anyone who already knows an address can read it.</li>
+      <li>All reads in one session leave through the same Nym exit. Two operators who compare logs could see the same exit at close times and guess. Reload the page for a new exit.</li>
+      <li>The Nym entry gateway sees your IP address, and that you use Nym. It does not see which operator you asked or which wallet.</li>
+      <li>This page is served by GitHub Pages, which sees that you opened it.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p>Open source, MIT. Built by Design Master Solutions for the BNB Privacy Hackathon, Nym track. <a href="https://github.com/DesignMaster-Solutions/quiet-balance">Source code</a></p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
