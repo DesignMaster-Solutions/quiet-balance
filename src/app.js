@@ -14,7 +14,7 @@ const route = (text, state) => { $('route').textContent = text; $('route').datas
 let tunnel;
 function openTunnel() {
   tunnel ??= (async () => {
-    route('Opening the mixnet, about 10 seconds', 'opening');
+    route('Opening the mixnet, 10 to 50 seconds', 'opening');
     const { setupMixTunnel, mixFetch } = await import('@nymproject/mix-fetch');
     await within(60_000, setupMixTunnel(), 'no exit answered in 60 seconds');
     route('Mixnet open', 'open');
