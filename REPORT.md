@@ -24,7 +24,7 @@ No analytics, no wallet connector, no price feed, no external font.
 | Path | Address the echo service saw |
 | --- | --- |
 | Direct | 203.0.113.7 (replaced, it is our own address) |
-| Mixnet | 91.226.227.31 |
+| Mixnet | 77.90.35.15 |
 
 Different: **yes**
 
@@ -37,7 +37,7 @@ Different: **yes**
 | Direct `fetch` to each operator is refused by the page policy | Browser, "Run the leak test" on the page | Each of the 5 must read "Blocked" |
 | The policy names no operator and no wildcard host | `npm test` | Fails the build if someone adds one |
 
-Tunnel hosts in this run: `validator.nymtech.net`, `nym-exit.is-2.silentriver.foo`.
+Tunnel hosts in this run: `validator.nymtech.net`, `exit-node.finland-16.nym.cat`.
 
 If the mixnet does not open, the page sends nothing. There is no clearnet fallback in the code.
 
@@ -45,17 +45,17 @@ The page allows `wss:` to any host because gateways are chosen at runtime. A Web
 
 ## 4. Latency
 
-Milliseconds, median of 5 calls in a row per path. The first mixnet call to an operator also opens TCP and TLS through the mixnet. Opening the tunnel took 10937 ms, once per page.
+Milliseconds, median of 5 calls in a row per path. The first mixnet call to an operator also opens TCP and TLS through the mixnet. Opening the tunnel took 11406 ms, once per page.
 
 | Flow | Direct | Mixnet | Mixnet, first call | Answered over the mixnet |
 | --- | ---: | ---: | ---: | ---: |
-| Balances, BNB Chain | 137 | 1853 | 7425 | 5 of 5 |
-| Balances, PublicNode | 171 | 2168 | 3441 | 5 of 5 |
-| Balances, thirdweb | 259 | 1920 | 9106 | 5 of 5 |
-| Balances, Blast API | failed | 2007 | 10041 | 5 of 5 |
-| Balances, bloXroute | 158 | 2871 | 9908 | 5 of 5 |
-| Payment lookup, BNB Chain | 136 | 653 | 5987 | 5 of 5 |
+| Balances, BNB Chain | 140 | 2242 | 8288 | 5 of 5 |
+| Balances, PublicNode | 183 | 2073 | 2427 | 5 of 5 |
+| Balances, thirdweb | 254 | 3702 | 10650 | 5 of 5 |
+| Balances, Blast API | 172 | 3442 | 7420 | 5 of 5 |
+| Balances, bloXroute | 153 | 2302 | 11737 | 5 of 5 |
+| Payment lookup, BNB Chain | 141 | 1105 | 7991 | 5 of 5 |
 
-Connections the mixnet dropped during the 30 measured calls, each repeated once at the same operator: 1. The repeat is included in the time. Calls that failed are left out of the medians. Failed calls: Balances, Blast API, direct, server answered HTTP 429 (5).
+Connections the mixnet dropped during the 30 measured calls, each repeated once at the same operator: 1. The repeat is included in the time. Calls that failed are left out of the medians.
 
 A person who checks each wallet once waits for the first-call time. Reads overlap, so five wallets do not take five times as long.

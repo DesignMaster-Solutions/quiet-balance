@@ -4,44 +4,44 @@
   "latency": [
     {
       "flow": "Balances, BNB Chain",
-      "direct": 137,
-      "mixnet": 1853,
-      "mixnetFirst": 7425,
+      "direct": 140,
+      "mixnet": 2242,
+      "mixnetFirst": 8288,
       "answered": 5
     },
     {
       "flow": "Balances, PublicNode",
-      "direct": 171,
-      "mixnet": 2168,
-      "mixnetFirst": 3441,
+      "direct": 183,
+      "mixnet": 2073,
+      "mixnetFirst": 2427,
       "answered": 5
     },
     {
       "flow": "Balances, thirdweb",
-      "direct": 259,
-      "mixnet": 1920,
-      "mixnetFirst": 9106,
+      "direct": 254,
+      "mixnet": 3702,
+      "mixnetFirst": 10650,
       "answered": 5
     },
     {
       "flow": "Balances, Blast API",
-      "direct": null,
-      "mixnet": 2007,
-      "mixnetFirst": 10041,
+      "direct": 172,
+      "mixnet": 3442,
+      "mixnetFirst": 7420,
       "answered": 5
     },
     {
       "flow": "Balances, bloXroute",
-      "direct": 158,
-      "mixnet": 2871,
-      "mixnetFirst": 9908,
+      "direct": 153,
+      "mixnet": 2302,
+      "mixnetFirst": 11737,
       "answered": 5
     },
     {
       "flow": "Payment lookup, BNB Chain",
-      "direct": 136,
-      "mixnet": 653,
-      "mixnetFirst": 5987,
+      "direct": 141,
+      "mixnet": 1105,
+      "mixnetFirst": 7991,
       "answered": 5
     }
   ]
