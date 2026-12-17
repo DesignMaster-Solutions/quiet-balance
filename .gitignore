@@ -2,3 +2,4 @@ node_modules/
 video/*.mp4
 video/tmp/
 .DS_Store
+*.mp4

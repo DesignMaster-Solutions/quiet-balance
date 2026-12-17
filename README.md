@@ -2,7 +2,8 @@
 
 People who get paid in stablecoins check their wallets many times a day. Every check hands one server their home IP address and the full list of wallets they own. **Quiet Balance reads BNB Chain wallets through the Nym mixnet and sends each wallet to a different operator, so no operator gets your IP address and none sees two of your wallets.**
 
-Live app: https://designmaster-solutions.github.io/quiet-balance/
+Live app: https://designmaster-solutions.github.io/quiet-balance/  
+Video, 1 min 41 s: https://youtu.be/yeWKjvuDn3o  
 Routing report with measured numbers: [REPORT.md](REPORT.md)
 
 Built for the BNB Privacy Hackathon, Nym track (December 2026 to January 2027). All code in this repository was written during the hackathon. It is watch-only: it asks for public addresses and never for a key.
