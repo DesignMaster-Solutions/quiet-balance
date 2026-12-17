@@ -46,7 +46,7 @@ npm run report    # real mixnet traffic, rewrites REPORT.md (a few minutes)
 npm run build     # writes docs/, serve it with any static server
 ```
 
-Node 22.17 or later.
+Node 22.17 or later. The public mixnet is not always quick: if no exit answers in 60 seconds, the report stops, changes nothing and asks you to run it again. We needed up to four tries.
 
 ## Limits
 
